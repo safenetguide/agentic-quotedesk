@@ -1,0 +1,78 @@
+{
+  "brand": "QuoteDesk Assistant",
+  "networks": [
+    {
+      "name": "quotedesk",
+      "front_man": "quote_desk",
+      "hocon": "./quotedesk.network.json",
+      "description": "Price a short video ad from the studio's public rate card, check the free delivery days, and hold a slot with a written quote.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "How much for three Arabic video ads delivered in six days?",
+        "Which delivery days still have a free slot next week?",
+        "Price two English ads for a US brand and hold the slot for Nile Coffee Roasters, winter blend launch.",
+        "Can you also design our logo and run the ads for us?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This page calls no partner site. Other agent sites may ask this one for a quote through bridge/action-bridge.html, after their visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quotedesk",
+    "front_man": "quote_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quotedesk",
+        "front_man": "quote_desk",
+        "aliases": [
+          "quotedesk",
+          "quote_desk"
+        ],
+        "url": "quotedesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rate_card",
+      "get_site_state",
+      "estimate_quote",
+      "issue_quote"
+    ]
+  }
+}

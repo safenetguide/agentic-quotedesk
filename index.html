@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="QuoteDesk: the MRDX studio rate card. See the prices, check the delivery slots and get a written quote in seconds, by hand or through your own AI agent.">
+    <title>QuoteDesk · MRDX studio rate card</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">Quote<span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#rates">Rate card</a>
+        <a href="#slots">Delivery</a>
+        <a href="#quote">Get a quote</a>
+        <a href="#assistant">Ask</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">MRDX · Al-Murad Advertising Agency</p>
+        <h1 id="welcome">A price list your client's agent can read.</h1>
+        <p>
+          Short video ads for small brands, priced in public. Read the rate card yourself, or let
+          your own AI agent read it and get a written quote in seconds. The studio still confirms
+          the work; nothing is promised on this page without a quote number.
+        </p>
+        <p class="note">
+          Demo site: quotes are kept in this page and nothing is charged. A slot hold lasts 48
+          hours in real use; here it ends when you reload the page.
+        </p>
+      </section>
+
+      <section id="rates" aria-labelledby="rates-heading">
+        <h2 id="rates-heading">Rate card</h2>
+        <p id="rates-note">Per video, paid in the service's own currency. Each video is 15 to 30 seconds long.</p>
+        <table class="rate-card">
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Length</th><th scope="col">Included</th><th scope="col">Price</th></tr>
+          </thead>
+          <tbody id="rate-body"></tbody>
+        </table>
+        <ul class="rules">
+          <li>Two delivery slots a day. A quote holds one of them.</li>
+          <li>Rush delivery, under four days, adds 25%.</li>
+          <li>Delivery days up to fourteen days ahead. The earliest is tomorrow.</li>
+          <li>Two revision rounds are included in every video.</li>
+          <li>A quote holds its slot for 48 hours, then the studio releases it.</li>
+        </ul>
+      </section>
+
+      <section id="slots" aria-labelledby="slots-heading">
+        <h2 id="slots-heading">Delivery slots</h2>
+        <p>The next fourteen days, with what is still free. Rush days carry the 25% fee.</p>
+        <div id="slot-strip" class="slot-strip"></div>
+      </section>
+
+      <section id="quote" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Get a quote</h2>
+        <form id="quote-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-service">Service</label>
+              <select id="q-service" required>
+                <option value="ar-video" selected>Arabic video ad — 1,500 EGP</option>
+                <option value="en-video">English video ad for a US brand — 149 USD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-quantity">How many videos</label>
+              <input id="q-quantity" type="number" min="1" max="10" value="3" required>
+            </div>
+            <div class="field">
+              <label for="q-date">Delivery day</label>
+              <input id="q-date" type="date" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-name">Client or brand name</label>
+              <input id="q-name" type="text" maxlength="80" placeholder="Nile Coffee Roasters" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-brief">What are the videos for</label>
+            <textarea id="q-brief" rows="3" maxlength="600" placeholder="Three short ads for our winter blend, Arabic voice, to run on Instagram and TikTok." required></textarea>
+          </div>
+          <div class="buttons">
+            <button type="submit" class="primary">Show the price</button>
+            <button type="button" id="q-issue" disabled>Hold the slot and issue the quote</button>
+          </div>
+        </form>
+        <div id="estimate-out" class="estimate" hidden></div>
+      </section>
+
+      <section id="issued" aria-labelledby="issued-heading">
+        <h2 id="issued-heading">Quotes issued in this visit</h2>
+        <p id="quote-empty" class="note">None yet.</p>
+        <ul id="quote-list" class="quote-list"></ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask QuoteDesk</h2>
+        <p>
+          The assistant reads this page's rate card and its free slots, prices a job and, when you
+          say so, holds the slot and issues the quote. Bring your own AI provider key.
+        </p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        MRDX — Al-Murad Advertising Agency.
+        <a href="https://thesafenetguide.com/mrdx-portfolio/">Work and samples</a>.
+      </p>
+      <p class="note">
+        This page publishes an agent network: <code>agent-manifest.json</code>,
+        <code>quotedesk.network.json</code> and <code>links.json</code> are public, and another
+        agent site may ask this one for a quote.
+      </p>
+    </footer>
+  </body>
+</html>
